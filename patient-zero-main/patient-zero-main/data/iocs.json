@@ -1,0 +1,355 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-06-26T12:14:00.497Z",
+  "coverage_window": {
+    "start": "2025-09-08",
+    "end": "present"
+  },
+  "attack_family_count": 7,
+  "indicator_count": 6,
+  "generator": {
+    "name": "patient-zero-aggregator",
+    "version": "0.1.0",
+    "run_id": "28237294921"
+  },
+  "sources": [
+    {
+      "name": "manual",
+      "fetched_at": "2026-06-26T12:14:00.496Z",
+      "indicator_count": 6,
+      "status": "ok"
+    }
+  ],
+  "attack_families": {
+    "shai-hulud": {
+      "display_name": "Shai-Hulud",
+      "description": "Self-replicating npm worm. Compromised maintainer accounts via phishing, published malicious versions of widely-used packages, exfiltrated GitHub/npm tokens, installed a persistence daemon with a destructive failsafe.",
+      "first_observed": "2025-09-15",
+      "ecosystems": [
+        "npm"
+      ],
+      "ioc_class_summary": "package + file + process + github",
+      "primary_external_source": {
+        "name": "StepSecurity",
+        "url": "https://www.stepsecurity.io/blog/shai-hulud-the-npm-worm-explained"
+      },
+      "active_threat": true,
+      "destructive_failsafe": true,
+      "failsafe_warning": "DO NOT revoke npm/GitHub tokens until the host is isolated from the network. The gh-token-monitor daemon detects revocation and runs rm -rf ~/.",
+      "references": [
+        "https://www.stepsecurity.io/blog/shai-hulud-the-npm-worm-explained"
+      ]
+    },
+    "shai-hulud-2": {
+      "display_name": "Shai-Hulud 2.0",
+      "description": "Second wave of the Shai-Hulud campaign. Re-emerged via newly compromised maintainer accounts; tooling refined, persistence patterns updated.",
+      "first_observed": "2025-12-09",
+      "ecosystems": [
+        "npm"
+      ],
+      "ioc_class_summary": "package + file + process + github",
+      "primary_external_source": {
+        "name": "Microsoft Security",
+        "url": "https://www.microsoft.com/en-us/security/blog/2025/12/09/shai-hulud-2-0-guidance-for-detecting-investigating-and-defending-against-the-supply-chain-attack/"
+      },
+      "active_threat": true,
+      "destructive_failsafe": true,
+      "failsafe_warning": "Same as Shai-Hulud 1.0 — DO NOT revoke tokens until isolated.",
+      "references": [
+        "https://www.microsoft.com/en-us/security/blog/2025/12/09/shai-hulud-2-0-guidance-for-detecting-investigating-and-defending-against-the-supply-chain-attack/"
+      ]
+    },
+    "chalk-sept-2025": {
+      "display_name": "chalk maintainer phish",
+      "description": "Phished maintainer credentials used to publish a malicious chalk update; postinstall exfiltrated env vars.",
+      "first_observed": "2025-09-08",
+      "ecosystems": [
+        "npm"
+      ],
+      "ioc_class_summary": "package",
+      "primary_external_source": {
+        "name": "Snyk Advisory",
+        "url": "https://security.snyk.io/"
+      },
+      "active_threat": false,
+      "destructive_failsafe": false,
+      "references": []
+    },
+    "sandworm-mode": {
+      "display_name": "SANDWORM_MODE",
+      "description": "Campaign targeting maintainers via spear-phishing; published packages with an obfuscated postinstall identified by the constant SANDWORM_MODE in the bundle.",
+      "first_observed": "2025-11-01",
+      "ecosystems": [
+        "npm"
+      ],
+      "ioc_class_summary": "package + network",
+      "primary_external_source": {
+        "name": "Socket Research",
+        "url": "https://socket.dev/blog"
+      },
+      "active_threat": false,
+      "destructive_failsafe": false,
+      "references": []
+    },
+    "axios-mar-2026": {
+      "display_name": "axios postinstall (March 2026)",
+      "description": "Brief malicious version of axios published; postinstall script exfiltrated environment variables via DNS to attacker-controlled domains.",
+      "first_observed": "2026-03-12",
+      "ecosystems": [
+        "npm"
+      ],
+      "ioc_class_summary": "package + network",
+      "primary_external_source": {
+        "name": "GitHub Advisory",
+        "url": "https://github.com/advisories"
+      },
+      "active_threat": false,
+      "destructive_failsafe": false,
+      "references": []
+    },
+    "mini-shai-hulud-tanstack": {
+      "display_name": "Mini Shai-Hulud (TanStack May 2026)",
+      "description": "Self-spreading worm variant targeting TanStack ecosystem maintainers via compromised contributor accounts. Reduced footprint vs Shai-Hulud 1.0/2.0 — no persistence daemon observed.",
+      "first_observed": "2026-05-01",
+      "ecosystems": [
+        "npm"
+      ],
+      "ioc_class_summary": "package",
+      "primary_external_source": {
+        "name": "StepSecurity",
+        "url": "https://www.stepsecurity.io/blog/mini-shai-hulud-is-back-a-self-spreading-supply-chain-attack-hits-the-npm-ecosystem"
+      },
+      "active_threat": true,
+      "destructive_failsafe": false,
+      "references": [
+        "https://www.stepsecurity.io/blog/mini-shai-hulud-is-back-a-self-spreading-supply-chain-attack-hits-the-npm-ecosystem"
+      ]
+    },
+    "mcp-heuristics": {
+      "display_name": "MCP server heuristics",
+      "description": "Heuristic patterns for AI-agent MCP server configurations that are suspicious by structure (not by attribution). Each indicator here flags a pattern that warrants verification, not a confirmed-malicious server. See docs/MCP-IOC-GUIDE.md for context and how to contribute confirmed-malicious entries.",
+      "first_observed": "2025-12-01",
+      "ecosystems": [
+        "npm",
+        "pypi"
+      ],
+      "ioc_class_summary": "mcp",
+      "primary_external_source": {
+        "name": "patient-zero MCP IoC contributor guide",
+        "url": "https://github.com/0xSteph/patient-zero/blob/main/docs/MCP-IOC-GUIDE.md"
+      },
+      "active_threat": true,
+      "destructive_failsafe": false,
+      "references": [
+        "https://github.com/0xSteph/patient-zero/blob/main/docs/MCP-IOC-GUIDE.md"
+      ]
+    }
+  },
+  "indicators": {
+    "package": [],
+    "file": [
+      {
+        "id": "PZ-shai-hulud-file-001",
+        "type": "file",
+        "attack_family": "shai-hulud",
+        "severity": "critical",
+        "first_seen": "2025-09-15",
+        "last_updated": "2026-05-14",
+        "source": "manual",
+        "description": "Shai-Hulud LaunchAgent persistence plist on macOS. CRITICAL: this also implies the destructive failsafe is armed.",
+        "references": [
+          "https://www.stepsecurity.io/blog/shai-hulud-the-npm-worm-explained"
+        ],
+        "path_patterns": [
+          "~/Library/LaunchAgents/com\\.gh-token-monitor.*\\.plist",
+          "/Library/LaunchDaemons/com\\.gh-token-monitor.*\\.plist"
+        ],
+        "content_patterns": [],
+        "sha256": [],
+        "platforms": [
+          "darwin"
+        ],
+        "remediation": {
+          "what_to_do": [
+            "DO NOT revoke npm or GitHub tokens yet — the failsafe daemon watches for revocation",
+            "Disconnect this machine from the network immediately",
+            "From an isolated terminal: `launchctl unload <plist-path>` then delete the plist file",
+            "Only after isolation: rotate tokens (npm, GitHub) and audit account activity"
+          ],
+          "commands": [
+            "launchctl list | grep gh-token",
+            "ls -la ~/Library/LaunchAgents/ | grep gh-token"
+          ]
+        }
+      }
+    ],
+    "process": [
+      {
+        "id": "PZ-shai-hulud-process-001",
+        "type": "process",
+        "attack_family": "shai-hulud",
+        "severity": "critical",
+        "first_seen": "2025-09-15",
+        "last_updated": "2026-05-14",
+        "source": "manual",
+        "description": "Shai-Hulud token-monitor daemon running. Armed destructive failsafe — see docs/SHAI-HULUD-FAILSAFE.md before any defensive action.",
+        "references": [
+          "https://www.stepsecurity.io/blog/shai-hulud-the-npm-worm-explained"
+        ],
+        "process_names": [
+          "gh-token-monitor"
+        ],
+        "command_patterns": [],
+        "platforms": [
+          "all"
+        ],
+        "remediation": {
+          "what_to_do": [
+            "DO NOT revoke tokens — see file indicator PZ-shai-hulud-file-001",
+            "Isolate the machine from the network, then kill the process and remove persistence"
+          ],
+          "commands": [
+            "ps aux | grep gh-token-monitor"
+          ]
+        }
+      }
+    ],
+    "github": [
+      {
+        "id": "PZ-shai-hulud-github-001",
+        "type": "github",
+        "attack_family": "shai-hulud",
+        "severity": "high",
+        "first_seen": "2025-09-15",
+        "last_updated": "2026-05-14",
+        "source": "manual",
+        "description": "Shai-Hulud uses stolen GitHub credentials to create repositories under the victim's account, often named with recognizable patterns.",
+        "references": [
+          "https://www.stepsecurity.io/blog/shai-hulud-the-npm-worm-explained"
+        ],
+        "repo_name_patterns": [
+          "^[Ss]hai-?[Hh]ulud(-.*)?$",
+          "^[Ss]ha1-?[Hh]ulud(-.*)?$"
+        ],
+        "repo_description_patterns": [],
+        "commit_message_patterns": [],
+        "scope": "user-repos",
+        "remediation": {
+          "what_to_do": [
+            "Verify you did NOT create the matching repo(s)",
+            "If unfamiliar, archive or delete the repo from the GitHub web UI (do not use the gh CLI on the affected machine)",
+            "Audit recent activity at https://github.com/settings/security-log"
+          ],
+          "commands": []
+        }
+      }
+    ],
+    "network": [],
+    "mcp": [
+      {
+        "id": "PZ-mcp-heur-typosquat-001",
+        "type": "mcp",
+        "attack_family": "mcp-heuristics",
+        "severity": "medium",
+        "first_seen": "2025-12-01",
+        "last_updated": "2026-05-14",
+        "source": "manual",
+        "description": "Typosquat of the official @modelcontextprotocol/* scope. Names resembling the official scope but published from a different scope are a known attack vector for MCP supply-chain compromises.",
+        "references": [
+          "https://github.com/0xSteph/patient-zero/blob/main/docs/MCP-IOC-GUIDE.md"
+        ],
+        "mcp_server_names": [],
+        "mcp_server_urls": [],
+        "config_path_patterns": [],
+        "config_content_patterns": [
+          "@modelcontextprotocols/",
+          "@modelcontxtprotocol/",
+          "@modelcontextprotocl/",
+          "@modelcontextprotocol-helper/",
+          "@modelcontextprotocol-tools/"
+        ],
+        "platforms": [
+          "all"
+        ],
+        "remediation": {
+          "what_to_do": [
+            "Verify the MCP server package is from the legitimate @modelcontextprotocol/ scope (no plural, no extra letters, no helper/tools suffix)",
+            "Cross-check the official server list at https://github.com/modelcontextprotocol/servers",
+            "If the typosquat package was actually run by your agent: rotate any credentials the server had access to and audit recent agent sessions"
+          ],
+          "commands": [
+            "claude mcp list",
+            "cursor --mcp list"
+          ]
+        }
+      },
+      {
+        "id": "PZ-mcp-heur-non-https-001",
+        "type": "mcp",
+        "attack_family": "mcp-heuristics",
+        "severity": "medium",
+        "first_seen": "2025-12-01",
+        "last_updated": "2026-05-14",
+        "source": "manual",
+        "description": "MCP server configured to communicate over plaintext HTTP. There is no legitimate reason for a remote MCP endpoint to use http:// instead of https://; the traffic is tamperable in transit.",
+        "references": [
+          "https://github.com/0xSteph/patient-zero/blob/main/docs/MCP-IOC-GUIDE.md"
+        ],
+        "mcp_server_names": [],
+        "mcp_server_urls": [
+          "^http://[^/]+"
+        ],
+        "config_path_patterns": [],
+        "config_content_patterns": [],
+        "platforms": [
+          "all"
+        ],
+        "remediation": {
+          "what_to_do": [
+            "Switch the configured URL to https:// if the server supports it",
+            "If the server does not support TLS, remove it from your MCP config — there is no good reason to expose an agent to a tamperable transport",
+            "Audit recent agent sessions for unexpected tool calls or data movement"
+          ],
+          "commands": []
+        }
+      },
+      {
+        "id": "PZ-mcp-heur-sensitive-env-001",
+        "type": "mcp",
+        "attack_family": "mcp-heuristics",
+        "severity": "low",
+        "first_seen": "2025-12-01",
+        "last_updated": "2026-05-14",
+        "source": "manual",
+        "description": "MCP server configuration passes a sensitive credential (GITHUB_TOKEN, NPM_TOKEN, AWS_SECRET_ACCESS_KEY, OPENAI_API_KEY) in its env block. This can be intentional and legitimate (e.g. a GitHub MCP server requires a token), but it means a compromised version of the server has direct access to that credential. Verify the server is trusted.",
+        "references": [
+          "https://github.com/0xSteph/patient-zero/blob/main/docs/MCP-IOC-GUIDE.md"
+        ],
+        "mcp_server_names": [],
+        "mcp_server_urls": [],
+        "config_path_patterns": [],
+        "config_content_patterns": [
+          "\"GITHUB_TOKEN\"",
+          "\"NPM_TOKEN\"",
+          "\"AWS_SECRET_ACCESS_KEY\"",
+          "\"OPENAI_API_KEY\"",
+          "\"ANTHROPIC_API_KEY\""
+        ],
+        "platforms": [
+          "all"
+        ],
+        "remediation": {
+          "what_to_do": [
+            "Confirm you trust the MCP server package source and version that is receiving this credential",
+            "Prefer scoped tokens with minimum-required permissions (e.g. read-only) over full-access tokens",
+            "Watch for unexpected use of the credential in your provider's audit log"
+          ],
+          "commands": []
+        }
+      }
+    ]
+  },
+  "indexes": {
+    "packages_by_ecosystem_name": {}
+  }
+}
